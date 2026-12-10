@@ -1,0 +1,20 @@
+[Unit]
+Description=CloudFormation File Upload Application
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=fileupload
+Group=fileupload
+WorkingDirectory=/opt/file-upload
+EnvironmentFile=/etc/file-upload.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/file-upload/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --timeout 60 --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

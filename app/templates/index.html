@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud File Upload</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172b43;font:16px system-ui,sans-serif}
+header{background:#132b45;color:white;padding:30px 20px;text-align:center}h1{margin:0 0 6px}
+main{max-width:650px;margin:32px auto;padding:0 18px}.panel{background:white;padding:28px;border-radius:14px;box-shadow:0 6px 24px #152a4312}
+label{display:block;font-weight:600;margin-bottom:10px}input{width:100%;padding:18px;border:2px dashed #94a3b8;border-radius:8px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:8px;background:#2059bf;color:white;font:inherit;font-weight:600;cursor:pointer}
+.note{color:#475569;font-size:14px}.ok,.error{padding:16px;border-radius:8px;margin-top:20px;overflow-wrap:anywhere}
+.ok{background:#e8f6ec;color:#166534}.error{background:#fee2e2;color:#991b1b}footer{text-align:center;color:#64748b;font-size:13px;margin-top:22px}
+</style>
+</head>
+<body><header><h1>Cloud File Upload</h1><div>Infrastructure deployed with AWS CloudFormation</div></header>
+<main><section class="panel"><h2>Upload a test file</h2>
+<p class="note">TXT, PDF, PNG or JPG. Maximum 5 MiB. Use dummy files only; this lab uses HTTP.</p>
+<form action="/upload" method="post" enctype="multipart/form-data">
+<label for="file">Choose a file</label><input id="file" name="file" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg" required>
+<button type="submit">Upload to Amazon S3</button></form>
+{% if object_key %}<div class="ok" role="status"><strong>File uploaded successfully</strong><p>File: {{ filename }}</p><p>Object: {{ object_key }}</p><p>S3 accepted the file. SNS notification delivery is asynchronous.</p></div>{% endif %}
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+</section><footer>EC2 · VPC · S3 · SNS · IAM · CloudFormation</footer></main></body></html>
