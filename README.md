@@ -84,9 +84,6 @@ Template `file-upload-v2.yaml` adds a Lambda function (`NotificationFormatter`, 
 | Upload success | ![](screenshots/03-app-upload-success.png) |
 | SNS email | ![](screenshots/04-sns-email.png) |
 | S3 uploads | ![](screenshots/05-s3-bucket-uploads.png) |
-| Change set | ![](screenshots/06-change-set.png) |
-| Versioning enabled | ![](screenshots/07-versioning-enabled.png) |
-| Drift detected | ![](screenshots/08-drift-detected.png) |
 | Drift details | ![](screenshots/09-drift-details.png) |
 
 ## Cleanup
